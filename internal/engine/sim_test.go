@@ -632,7 +632,11 @@ func newSim(t *testing.T, tracks ...simTrack) *sim {
 			s.mu.Lock()
 			defer s.mu.Unlock()
 			for _, ev := range s.events {
-				b, _ := json.Marshal(ev)
+				b, err := json.Marshal(ev)
+				if err != nil {
+					t.Logf("marshal event: %v", err)
+					continue
+				}
 				t.Logf("event %s", b)
 			}
 			t.Logf("commands %v", s.spotify.trace)
